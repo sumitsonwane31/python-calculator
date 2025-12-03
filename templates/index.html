@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Python Full Calculator</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        .card { max-width: 450px; padding: 20px; border-radius: 10px; box-shadow: 0 0 8px gray; }
+        input { width: 100%; padding: 10px; margin: 8px 0; }
+        button { padding: 10px 12px; margin: 4px; }
+        .result { font-weight: bold; margin-top: 10px; }
+        .error { color: red; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Python Calculator (Flask + Docker)</h2>
+
+    <form action="/calculate" method="POST">
+        <label>Number A</label>
+        <input type="text" name="a" placeholder="Enter number A" value="{{ a }}">
+
+        <label>Number B</label>
+        <input type="text" name="b" placeholder="Enter number B" value="{{ b }}">
+
+        <button type="submit" name="op" value="add">A + B</button>
+        <button type="submit" name="op" value="sub">A - B</button>
+        <button type="submit" name="op" value="mul">A × B</button>
+        <button type="submit" name="op" value="div">A ÷ B</button>
+        <button type="submit" name="op" value="pow">A ^ B</button>
+        <button type="submit" name="op" value="sqrt">√A</button>
+        <button type="submit" name="op" value="percent">A % of B</button>
+    </form>
+
+    {% if result %}
+    <div class="result">Result: {{ result }}</div>
+    {% endif %}
+
+    {% if error %}
+    <div class="error">Error: {{ error }}</div>
+    {% endif %}
+</div>
+
+</body>
+</html>
